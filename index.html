@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VibeTrack · Cómputo Bioinspirado 2026-2</title>
+<meta name="description" content="VibeTrack: selección y orden de canciones por estado de ánimo mediante un algoritmo genético. Proyecto final de Cómputo Bioinspirado 2026-2, UABC.">
+<meta name="theme-color" content="#120b07">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:title" content="VibeTrack · Cómputo Bioinspirado 2026-2">
+<meta property="og:description" content="Selección y orden de canciones por estado de ánimo mediante un algoritmo genético.">
+<meta property="og:type" content="website">
+<link rel="preload" href="fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/courier-prime-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="music.css">
+<link rel="stylesheet" href="motion.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#deck">Saltar a la presentación</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></symbol>
+    <symbol id="i-notes" viewBox="0 0 24 24"><path d="M6 4h12v16H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="13.6" y="5" width="3.4" height="14" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.2a2.7 2.7 0 1 1 4.1 2.4c-.9.5-1.5 1.1-1.5 2.2"/><circle cx="12" cy="17.4" r=".7" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M20 15v5h-5M4 15v5h5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="1.5"/><path d="M7 16h10v4H7z"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 5v5h5"/><path d="M4.6 10a8 8 0 1 1 1.4 6.4"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8"/><path d="M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></symbol>
+  </defs>
+</svg>
+
+<main class="deck" id="deck" aria-label="Presentación VibeTrack">
+<section class="slide theme-ink cover" id="s1" data-theme="ink" data-section="Apertura" data-nav="Portada" data-speaker="Gael Flores" data-time="00:30" aria-label="1 de 18: Portada">
+  <div class="cover-glow" aria-hidden="true"></div>
+  <header class="meta">
+    <span class="brand">Vibe<span>Track</span></span>
+    <span class="meta-section">Proyecto final · Cómputo Bioinspirado 2026-2</span>
+    <span class="meta-num mono">01 / 18</span>
+  </header>
+  <div class="slide-inner cover-inner">
+    <div class="cover-copy">
+      <p class="cover-org">UABC · FIAD · Ingeniería en Software y Tecnologías Emergentes</p>
+      <h1 class="display cover-title">VibeTrack<span class="dot">.</span></h1>
+      <p class="cover-lede">Selección y orden de canciones por estado de ánimo mediante un algoritmo genético.</p>
+      <div class="cover-team">
+        <span>Gael Flores Cañedo</span>
+        <span>Israel Gómez Ahumada</span>
+        <span>Josue Gadiel Rodriguez Hernandez</span>
+        <span>Danna Sofia Garcia Daniels</span>
+      </div>
+      <div class="cover-footline">
+        <span class="mono">20 canciones</span>
+        <span class="mono">7 lugares</span>
+        <span class="mono">1 tanda</span>
+      </div>
+    </div>
+    <aside class="cover-panel" aria-label="Tanda de ejemplo">
+      <div class="panel-head">
+        <span class="mono">TANDA 001 / EJEMPLO</span>
+        <span class="panel-live"><i aria-hidden="true"></i> lista</span>
+      </div>
+      <div class="panel-mood">
+        <span class="panel-mood-label mono">ÁNIMO</span>
+        <strong class="display">Feliz</strong>
+        <span class="mood-dots" aria-hidden="true"><i style="--c:#ffb547"></i><i style="--c:#5fd6c4"></i><i style="--c:#ff7a5c"></i><i style="--c:#6f86d9"></i><i style="--c:#ff8db8"></i><i style="--c:#a99be0"></i></span>
+      </div>
+      <ol class="track-list">
+        <li><span class="track-index mono">01</span><span class="track-name">Sol de enero</span><span class="track-artist">Lumen</span><span class="track-bar" aria-hidden="true"><i style="--w:82%"></i></span><span class="track-time mono">3:42</span></li>
+        <li><span class="track-index mono">02</span><span class="track-name">Costa</span><span class="track-artist">Mara Vela</span><span class="track-bar" aria-hidden="true"><i style="--w:68%"></i></span><span class="track-time mono">4:05</span></li>
+        <li><span class="track-index mono">03</span><span class="track-name">Pulso</span><span class="track-artist">Lumen</span><span class="track-bar" aria-hidden="true"><i style="--w:91%"></i></span><span class="track-time mono">3:18</span></li>
+        <li><span class="track-index mono">04</span><span class="track-name">Naranja</span><span class="track-artist">Kine</span><span class="track-bar" aria-hidden="true"><i style="--w:56%"></i></span><span class="track-time mono">3:57</span></li>
+      </ol>
+      <div class="panel-foot">
+        <span>7 canciones</span>
+        <span>3 artistas</span>
+        <span>128 evaluaciones</span>
+      </div>
+    </aside>
+  </div>
+  <footer class="foot">
+    <span class="foot-note">Cómputo Bioinspirado · 2026-2</span>
+    <span class="foot-page mono">01</span>
+  </footer>
+</section>
+
+<section class="slide theme-paper setlist" id="s2" data-theme="paper" data-section="Apertura" data-nav="Setlist" data-speaker="Gael Flores" data-time="00:30" aria-label="2 de 18: Setlist">
+  <header class="meta">
+    <span class="brand">Vibe<span>Track</span></span>
+    <span class="meta-section">Apertura · 01</span>
+    <span class="meta-num mono">02 / 18</span>
+  </header>
+  <div class="slide-inner">
+    <div class="section-head setlist-head">
+      <h2 class="display">El setlist<span class="dot">.</span></h2>
+      <p class="section-note">Cinco bloques, cuatro voces, veinte minutos. Cada sección tiene una pregunta que responder.</p>
+    </div>
+    <ol class="setlist-rows">
+      <li><a class="setlist-row" href="#s1" data-goto="1"><span class="setlist-num mono">01</span><span class="setlist-title">Apertura</span><span class="setlist-desc">Portada, problema y algoritmo</span><span class="setlist-who">Gael</span><span class="setlist-time mono">4:00</span></a></li>
+      <li><a class="setlist-row" href="#s5" data-goto="5"><span class="setlist-num mono">02</span><span class="setlist-title">Teoría</span><span class="setlist-desc">Genoma, diversidad y variedad</span><span class="setlist-who">Gael · Josue</span><span class="setlist-time mono">3:00</span></a></li>
+      <li><a class="setlist-row" href="#s7" data-goto="7"><span class="setlist-num mono">03</span><span class="setlist-title">Sistema</span><span class="setlist-desc">Arquitectura, aptitud y ciclo</span><span class="setlist-who">Israel</span><span class="setlist-time mono">5:00</span></a></li>
+      <li><a class="setlist-row" href="#s11" data-goto="11"><span class="setlist-num mono">04</span><span class="setlist-title">Evidencia</span><span class="setlist-desc">Banco, medias, latencia y caso</span><span class="setlist-who">Josue · Danna</span><span class="setlist-time mono">5:00</span></a></li>
+      <li><a class="setlist-row" href="#s16" data-goto="16"><span class="setlist-num mono">05</span><span class="setlist-title">Cierre</span><span class="setlist-desc">Conclusiones, reproducibilidad</span><span class="setlist-who">Danna</span><span class="setlist-time mono">3:00</span></a></li>
+    </ol>
+    <div class="setlist-total">
+      <span class="mono">TOTAL</span>
+      <strong class="display">20:00</strong>
+      <span>tiempo objetivo</span>
+      <span class="setlist-legend">Haz clic en un bloque para saltar</span>
+    </div>
+  </div>
+  <footer class="foot">
+    <span class="foot-note">VibeTrack · Cómputo Bioinspirado 2026-2</span>
+    <span class="foot-page mono">02</span>
+  </footer>
+</section>
+
+<section class="slide theme-ink intro" id="s3" data-theme="ink" data-section="Apertura" data-nav="Introducción" data-speaker="Gael Flores" data-time="01:30" aria-label="3 de 18: Introducción">
+  <header class="meta">
+    <span class="brand">Vibe<span>Track</span></span>
+    <span class="meta-section">Apertura · 02</span>
+    <span class="meta-num mono">03 / 18</span>
+  </header>
+  <div class="slide-inner">
+    <div class="section-head intro-head">
+      <h2 class="display">El ánimo no es<br>un filtro<span class="dot">.</span></h2>
+      <p class="section-note">Una canción puede encajar por género y romper la transición. Lo que importa es la secuencia completa.</p>
+    </div>
+    <div class="intro-grid">
+      <div class="intro-main">
+        <p class="lede">Los catálogos crecen; las playlists por género y popularidad no explican cómo se siente una tanda de principio a fin.</p>
+        <p>VibeTrack recibe un estado de ánimo, un catálogo y una canción inicial. Devuelve siete canciones ordenadas para sostener ese ánimo, respetando descartes, historial y preferencias.</p>
+        <div class="intro-stats">
+          <div><strong class="display">06</strong><span>estados de ánimo</span></div>
+          <div><strong class="display">07</strong><span>lugares por tanda</span></div>
+          <div><strong class="display">01</strong><span>motor genético</span></div>
+        </div>
+      </div>
+      <div class="intro-side">
+        <div class="side-row"><span class="mono">ENTRADA</span><p>Ánimo, catálogo, canción inicial y señales del perfil.</p></div>
+        <div class="side-row"><span class="mono">SALIDA</span><p>Siete canciones ordenadas, no solo siete canciones.</p></div>
+        <div class="side-row"><span class="mono">RESTRICCIÓN</span><p>Descartes, historial, duplicados y cupos alcanzables.</p></div>
+      </div>
+    </div>
+  </div>
+  <footer class="foot">
+    <span class="foot-note">VibeTrack · Cómputo Bioinspirado 2026-2</span>
+    <span class="foot-page mono">03</span>
+  </footer>
+</section>
+
+<section class="slide theme-paper problem" id="s4" data-theme="paper" data-section="Apertura" data-nav="Problema" data-speaker="Gael Flores" data-time="01:30" aria-label="4 de 18: Problema">
+  <header class="meta">
+    <span class="brand">Vibe<span>Track</span></span>
+    <span class="meta-section">Apertura · 03</span>
+    <span class="meta-num mono">04 / 18</span>
+  </header>
+  <div class="slide-inner">
+    <div class="section-head problem-head">
+      <h2 class="display">390 700 800<br>órdenes posibles<span class="dot">.</span></h2>
+      <p class="section-note">Con 20 canciones y 7 lugares, explorar todas las secuencias no es una respuesta práctica.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-left">
+        <div class="equation">
+          <span class="mono">P(20, 7)</span>
+          <span class="eq">=</span>
+          <strong class="display">390 700 800</strong>
+        </div>
+        <p>El problema no es elegir siete canciones: es elegir <em>cuáles</em> y en <em>qué orden</em> para que la tanda sostenga el ánimo sin volverse repetitiva.</p>
+        <div class="order-strip" aria-hidden="true">
+          <span class="order-slot mono">01</span><span class="order-slot mono">02</span><span class="order-slot mono">03</span><span class="order-slot mono">04</span><span class="order-slot mono">05</span><span class="order-slot mono">06</span><span class="order-slot mono">07</span>
+        </div>
+      </div>
+      <div class="problem-right">
+        <div class="need-head"><span class="mono">LO QUE UNA BUENA TANDA DEBE RESOLVER</span></div>
+        <ul class="need-list">
+          <li><span class="need-mark" aria-hidden="true"></span><div><strong>Afinidad</strong><p>Que cada canción hable el idioma del ánimo elegido.</p></div></li>
+          <li><span class="need-mark" aria-hidden="true"></span><div><strong>Variedad</strong><p>Que siete lugares no sean siete veces el mismo artista.</p></div></li>
+          <li><span class="need-mark" aria-hidden="true"></span><div><strong>Continuidad</strong><p>Que el paso de una canción a otra no rompa la atmósfera.</p></div></li>
+          <li><span class="need-mark" aria-hidden="true"></span><div><strong>Descubrimiento</strong><p>Que la tanda incluya una canción que el usuario no elegiría solo.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <footer class="foot">
+    <span class="foot-note">VibeTrack · Cómputo Bioinspirado 2026-2</span>
+    <span class="foot-page mono">04</span>
+  </footer>
+</section>
+<section class="slide theme-ink ga" id="s5" data-theme="ink" data-section="Teoría" data-nav="Algoritmo genético" data-speaker="Gael Flores" data-time="01:30" aria-label="5 de 18: Algoritmo genético">
+  <header class="meta">
+    <span class="brand">Vibe<span>Track</span></span>
+    <span class="meta-section">Teoría · 01</span>
+    <span class="meta-num mono">05 / 18</span>
+  </header>
+  <div class="slide-inner">
+    <div class="section-head ga-head">
+      <h2 class="display">Buscar el orden,<br>no solo las canciones<span class="dot">.</span></h2>
+      <p class="section-note">Un individuo es una tanda completa. El cromosoma es la secuencia de siete lugares.</p>
+    </div>
+    <div class="genome">
+      <div class="genome-head"><span class="mono">INDIVIDUO / 7 GENES</span><span class="mono">FITNESS → 0,748</span></div>
+      <div class="gene-row">
+        <div class="gene" style="--c:#f4a259"><span class="mono">01</span><span class="gene-title">Sol de enero</span><span class="gene-artist">Lumen</span></div>
+        <div class="gene" style="--c:#c9a26a"><span class="mono">02</span><span class="gene-title">Costa</span><span class="gene-artist">Mara Vela</span></div>
+        <div class="gene" style="--c:#8a5a32"><span class="mono">03</span><span class="gene-title">Pulso</span><span class="gene-artist">Lumen</span></div>
+        <div class="gene is-mutated" style="--c:#ffc283"><span class="mono">04</span><span class="gene-title">Naranja</span><span class="gene-artist">Kine</span><span class="gene-tag mono">MUT</span></div>
+        <div class="gene" style="--c:#7a1f1f"><span class="mono">05</span><span class="gene-title">Bruma</span><span class="gene-artist">Faro</span></div>
+        <div class="gene" style="--c:#e9dcc4"><span class="mono">06</span><span class="gene-title">Cauce</span><span class="gene-artist">Mara Vela</span></div>
+        <div class="gene" style="--c:#a8917a"><span class="mono">07</span><span class="gene-title">Tarde</span><span class="gene-artist">Kine</span></div>
+      </div>
+    </div>
+    <div class="ga-ops">
+      <div class="ga-op"><span class="mono">01</span><strong>Población</strong><p>Hasta 16 tandas; una es la original y el resto son mutaciones.</p></div>
+      <div class="ga-op"><span class="mono">02</span><strong>Torneo 3</strong><p>Tres candidatos con reemplazo; gana el de mayor aptitud.</p></div>
+      <div class="ga-op"><span class="mono">03</span><strong>Cruce</strong><p>Segmento del padre A y orden circular del padre B, sin duplicar.</p></div>
+      <div class="ga-op"><span class="mono">04</span><strong>Mutación 0,70</strong><p>Intercambia posiciones o sustituye una pista; luego repara.</p></div>
+    </div>
+    <div class="ga-foot">
+      <span class="mono">ÉLITE 1</span><span class="mono">128 EVALUACIONES</span>
+      <p>Inspirado en T-GEN (Antony &amp; Jayarajan, 2015), con torneo y élite en lugar de búsqueda tabú.</p>
+    </div>
+  </div>
+  <footer class="foot">
+    <span class="foot-note">VibeTrack · Cómputo Bioinspirado 2026-2</span>
+    <span class="foot-page mono">05</span>
+  </footer>
+</section>
+
+<section class="slide theme-paper diversity" id="s6" data-theme="paper" data-section="Teoría" data-nav="Diversidad y variedad" data-speaker="Josue Gadiel Rodriguez" data-time="01:30" aria-label="6 de 18: Diversidad y variedad">
+  <header class="meta">
+    <span class="brand">Vibe<span>Track</span></span>
+    <span class="meta-section">Teoría · 02</span>
+    <span class="meta-num mono">06 / 18</span>
+  </header>
+  <div class="slide-inner">
+    <div class="section-head diversity-head">
+      <h2 class="display">Variedad sin ruido<span class="dot">.</span></h2>
+      <p class="section-note">El algoritmo no maximiza artistas a cualquier costo: negocia variedad con afinidad.</p>
+    </div>
+    <div class="diversity-grid">
+      <div class="diversity-visual">
+        <div class="tanda-block">
+          <div class="tanda-head"><span class="mono">ORIGINAL</span><span class="mono">3,056 ARTISTAS</span></div>
+          <div class="tanda-row" aria-label="Tanda original con artistas repetidos">
+            <span class="tanda-tile" style="--c:#f4a259">A</span><span class="tanda-tile" style="--c:#f4a259">A</span><span class="tanda-tile" style="--c:#c9a26a">B</span><span class="tanda-tile" style="--c:#f4a259">A</span><span class="tanda-tile" style="--c:#ffa17a">C</span><span class="tanda-tile" style="--c:#f4a259">A</span><span class="tanda-tile" style="--c:#d6c5a6">D</span>
+          </div>
+        </div>
+        <div class="tanda-block is-best">
+          <div class="tanda-head"><span class="mono">GENÉTICO</span><span class="mono">3,417 ARTISTAS</span></div>
+          <div class="tanda-row" aria-label="Tanda genética con más artistas distintos">
+            <span class="tanda-tile" style="--c:#f4a259">A</span><span class="tanda-tile" style="--c:#c9a26a">B</span><span class="tanda-tile" style="--c:#f4a259">A</span><span class="tanda-tile" style="--c:#ffa17a">C</span><span class="tanda-tile" style="--c:#d6c5a6">D</span><span class="tanda-tile" style="--c:#c9a26a">B</span><span class="tanda-tile" style="--c:#ffc283">E</span>
+          </div>
+        </div>
+      </div>
+      <div class="diversity-copy">
+        <div class="big-stat"><strong class="display">3,417</strong><span>artistas por tanda<br><b>+11,8 %</b> frente al original</span></div>
+        <p>La variedad musical cuenta artistas distintos en una tanda. La diversidad genética cuenta secuencias distintas en la población: no son lo mismo.</p>
+        <div class="tradeoff">
+          <span class="mono">EL COSTO</span>
+          <p>Afinidad <b>0,94317 → 0,94105</b>. La variedad se paga con una décima de afinidad, no con un colapso del ánimo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="foot">
+    <span class="foot-note">VibeTrack · Cómputo Bioinspirado 2026-2</span>
+    <span class="foot-page mono">06</span>
+  </footer>
+</section>
+
+<section class="slide theme-ink architecture" id="s7" data-theme="ink" data-section="Sistema" data-nav="Arquitectura" data-speaker="Israel Gómez" data-time="01:30" aria-label="7 de 18: Arquitectura">
+  <header class="meta">
+    <span class="brand">Vibe<span>Track</span></span>
+    <span class="meta-section">Sistema · 01</span>
+    <span class="meta-num mono">07 / 18</span>
+  </header>
+  <div class="slide-inner">
+    <div class="section-head arch-head">
+      <h2 class="display">Un motor pequeño,<br>una tubería clara<span class="dot">.</span></h2>
+      <p class="section-note">La interfaz elige; la API filtra; los proveedores describen; el optimizador ordena en memoria.</p>
+    </div>
+    <div class="arch-flow">
+      <div class="arch-step"><span class="mono">01</span><strong>React</strong><p>Ánimo, perfil y canción inicial.</p></div>
+      <span class="arch-arrow" aria-hidden="true"></span>
+      <div class="arch-step"><span class="mono">02</span><strong>NestJS</strong><p>API, cuentas, historial y cupos.</p></div>
+      <span class="arch-arrow" aria-hidden="true"></span>
+      <div class="arch-step"><span class="mono">03</span><strong>Proveedores</strong><p>ListenBrainz, MusicBrainz, ReccoBeats y Deezer.</p></div>
+      <span class="arch-arrow" aria-hidden="true"></span>
+      <div class="arch-step is-accent"><span class="mono">04</span><strong>Motor TypeScript</strong><p>Filtra, repara y evalúa 128 tandas.</p></div>
+    </div>
+    <div class="arch-bottom">
+      <div><span class="mono">PERSISTENCIA</span><p>MongoDB guarda cuenta, historial y valoraciones; esas señales alimentan la siguiente recomendación.</p></div>
+      <div><span class="mono">LÍMITE MEDIDO</span><p>El optimizador no llama a proveedores. La latencia publicada mide preparación y selección en memoria.</p></div>
+    </div>
+  </div>
+  <footer class="foot">
+    <span class="foot-note">VibeTrack · Cómputo Bioinspirado 2026-2</span>
+    <span class="foot-page mono">07</span>
+  </footer>
+</section>
+
+<section class="slide theme-paper fitness" id="s8" data-theme="paper" data-section="Sistema" data-nav="Función de aptitud" data-speaker="Israel Gómez" data-time="01:30" aria-label="8 de 18: Función de aptitud">
+  <header class="meta">
+    <span class="brand">Vibe<span>Track</span></span>
+    <span class="meta-section">Sistema · 02</span>
+    <span class="meta-num mono">08 / 18</span>
+  </header>
+  <div class="slide-inner">
+    <div class="section-head fitness-head">
+      <h2 class="display">La aptitud es una<br>negociación<span class="dot">.</span></h2>
+      <p class="section-note">Seis señales, seis pesos. Ninguna decide sola; juntas describen una tanda aceptable.</p>
+    </div>
+    <div class="fitness-formula" aria-label="Fórmula de aptitud: F igual a 0,30 M más 0,18 G más 0,20 V más 0,16 C más 0,12 Q más 0,04 R">
+      <span class="formula-f">F</span><span class="formula-eq">=</span>
+      <span class="formula-term" style="--c:#8a3d0c"><b>0,30</b><i>M</i></span><span class="formula-op">+</span>
+      <span class="formula-term" style="--c:#8f6a3a"><b>0,18</b><i>G</i></span><span class="formula-op">+</span>
+      <span class="formula-term" style="--c:#5b4330"><b>0,20</b><i>V</i></span><span class="formula-op">+</span>
+      <span class="formula-term" style="--c:#7a1f1f"><b>0,16</b><i>C</i></span><span class="formula-op">+</span>
+      <span class="formula-term" style="--c:#2a1a10"><b>0,12</b><i>Q</i></span><span class="formula-op">+</span>
+      <span class="formula-term" style="--c:#a8917a"><b>0,04</b><i>R</i></span>
+    </div>
+    <div class="fitness-grid">
+      <ul class="weight-list">
+        <li><span class="mono">M</span><div><strong>Afinidad con el ánimo</strong><p>La señal principal.</p></div><span class="weight-bar"><i style="--w:30%"></i></span><b class="mono">0,30</b></li>
+        <li><span class="mono">G</span><div><strong>Gustos explícitos y aprendidos</strong><p>Preferencias y valoraciones.</p></div><span class="weight-bar"><i style="--w:18%"></i></span><b class="mono">0,18</b></li>
+        <li><span class="mono">V</span><div><strong>Variedad musical</strong><p>Artistas distintos sobre el total.</p></div><span class="weight-bar"><i style="--w:20%"></i></span><b class="mono">0,20</b></li>
+        <li><span class="mono">C</span><div><strong>Continuidad</strong><p>Energía y tempo entre canciones.</p></div><span class="weight-bar"><i style="--w:16%"></i></span><b class="mono">0,16</b></li>
+        <li><span class="mono">Q</span><div><strong>Cupos cubiertos</strong><p>Favoritos, afines y descubrimientos.</p></div><span class="weight-bar"><i style="--w:12%"></i></span><b class="mono">0,12</b></li>
+        <li><span class="mono">R</span><div><strong>Recomendador original</strong><p>Puntuación reescalada.</p></div><span class="weight-bar"><i style="--w:4%"></i></span><b class="mono">0,04</b></li>
+      </ul>
+      <aside class="continuity-card">
+        <span class="mono">CONTINUIDAD / C</span>
+        <p class="continuity-formula mono">1 − mín(1, d / s)</p>
+        <p><b>s</b> = 0,55 energía · 75 BPM tempo</p>
+        <p>Una diferencia de 15 BPM aporta 0,80. Si falta el dato, aporta 0,50.</p>
+        <p class="continuity-note">La continuidad premia transiciones suaves, no canciones idénticas.</p>
+      </aside>
+    </div>
+  </div>
+  <footer class="foot">
+    <span class="foot-note">VibeTrack · Cómputo Bioinspirado 2026-2</span>
+    <span class="foot-page mono">08</span>
+  </footer>
+</section>
+<section class="slide theme-ink engine" id="s9" data-theme="ink" data-section="Sistema" data-nav="Motor evolutivo" data-speaker="Israel Gómez" data-time="01:00" aria-label="9 de 18: Motor evolutivo">
+  <header class="meta">
+    <span class="brand">Vibe<span>Track</span></span>
+    <span class="meta-section">Sistema · 03</span>
+    <span class="meta-num mono">09 / 18</span>
+  </header>
+  <div class="slide-inner">
+    <div class="section-head engine-head">
+      <h2 class="display">El motor en<br>números<span class="dot">.</span></h2>
+      <p class="section-note">Parámetros fijos, presupuesto acotado. El algoritmo no busca “hasta que se vea bien”: busca 128 evaluaciones.</p>
+    </div>
+    <div class="engine-grid">
+      <ul class="spec-list">
+        <li><span class="mono">POBLACIÓN</span><strong class="display">≤ 16</strong><p>Una original y hasta quince variantes.</p></li>
+        <li><span class="mono">SELECCIÓN</span><strong class="display">3</strong><p>Torneo con reemplazo; gana la mayor aptitud.</p></li>
+        <li><span class="mono">MUTACIÓN</span><strong class="display">0,70</strong><p>Intercambio o sustitución, seguida de reparación.</p></li>
+        <li><span class="mono">PARADA</span><strong class="display">128</strong><p>Evaluaciones de aptitud, no generaciones.</p></li>
+        <li><span class="mono">ÉLITE</span><strong class="display">1</strong><p>El mejor individuo pasa intacto.</p></li>
+        <li><span class="mono">TAMAÑO</span><strong class="display">mín(7, n)</strong><p>Con menos de siete pistas, usa las disponibles.</p></li>
+      </ul>
+      <aside class="engine-side">
+        <div class="engine-big"><strong class="display">128</strong><span class="mono">EVALUACIONES MÁXIMAS</span></div>
+        <div class="eval-line" aria-hidden="true"><i></i></div>
+        <div class="engine-note">
+          <span class="mono">REPRODUCIBILIDAD</span>
+          <p>La semilla es el número de página. <b>Mulberry32</b> fija el azar del torneo, el cruce y la mutación.</p>
+        </div>
+        <div class="engine-note">
+          <span class="mono">PÁGINA INCOMPLETA</span>
+          <p>Si una página posterior no se puede completar, el servicio conserva la anterior. Una primera página parcial puede mostrarse como avance.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <footer class="foot">
+    <span class="foot-note">VibeTrack · Cómputo Bioinspirado 2026-2</span>
+    <span class="foot-page mono">09</span>
+  </footer>
+</section>
+
+<section class="slide theme-paper cycle" id="s10" data-theme="paper" data-section="Sistema" data-nav="El ciclo" data-speaker="Israel Gómez" data-time="01:00" aria-label="10 de 18: El ciclo">
+  <header class="meta">
+    <span class="brand">Vibe<span>Track</span></span>
+    <span class="meta-section">Sistema · 04</span>
+    <span class="meta-num mono">10 / 18</span>
+  </header>
+  <div class="slide-inner">
+    <div class="section-head cycle-head">
+      <h2 class="display">Un ciclo, cinco<br>decisiones<span class="dot">.</span></h2>
+      <p class="section-note">Cada vuelta produce una tanda nueva; la élite impide que la aptitud retroceda.</p>
+    </div>
+    <ol class="cycle-list">
+      <li><span class="cycle-num display">01</span><div><strong>Inicializar</strong><p>La original más hasta quince mutaciones. La población inicial ya contiene diversidad.</p></div><span class="cycle-tag mono">≤ 16</span></li>
+      <li><span class="cycle-num display">02</span><div><strong>Seleccionar</strong><p>Torneo de tres con reemplazo: no siempre gana el mejor global, pero el mejor tiene ventaja.</p></div><span class="cycle-tag mono">3</span></li>
+      <li><span class="cycle-num display">03</span><div><strong>Cruzar</strong><p>Un segmento del padre A; los huecos se llenan con el orden circular del padre B, sin duplicar.</p></div><span class="cycle-tag mono">SEGMENTO</span></li>
+      <li><span class="cycle-num display">04</span><div><strong>Mutar y reparar</strong><p>Con probabilidad 0,70 se intercambian posiciones o se sustituye una pista. La reparación recupera mínimos y sorpresa.</p></div><span class="cycle-tag mono">0,70</span></li>
+      <li><span class="cycle-num display">05</span><div><strong>Conservar</strong><p>El mejor individuo pasa intacto. El proceso termina al consumir 128 evaluaciones.</p></div><span class="cycle-tag mono">128</span></li>
+    </ol>
+    <div class="cycle-foot">
+      <span class="mono">EL LOOP</span>
+      <p>Seleccionar → cruzar → mutar → reparar → conservar. La élite explica por qué la aptitud nunca cae por debajo de la original.</p>
+    </div>
+  </div>
+  <footer class="foot">
+    <span class="foot-note">VibeTrack · Cómputo Bioinspirado 2026-2</span>
+    <span class="foot-page mono">10</span>
+  </footer>
+</section>
+
+<section class="slide theme-ink bench" id="s11" data-theme="ink" data-section="Evidencia" data-nav="Banco de pruebas" data-speaker="Josue Gadiel Rodriguez" data-time="01:00" aria-label="11 de 18: Banco de pruebas">
+  <header class="meta">
+    <span class="brand">Vibe<span>Track</span></span>
+    <span class="meta-section">Evidencia · 01</span>
+    <span class="meta-num mono">11 / 18</span>
+  </header>
+  <div class="slide-inner">
+    <div class="section-head bench-head">
+      <h2 class="display">180 comparaciones<br>emparejadas<span class="dot">.</span></h2>
+      <p class="section-note">Los tres métodos reciben las mismas candidatas, en el mismo orden y sin variación aleatoria en la puntuación inicial.</p>
+    </div>
+    <div class="bench-grid">
+      <div class="bench-visual">
+        <div class="bench-big"><strong class="display">180</strong><span class="mono">COMPARACIONES</span></div>
+        <div class="bench-matrix" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <p class="bench-caption mono">36 escenarios × 5 semillas</p>
+      </div>
+      <div class="bench-copy">
+        <div class="bench-factor"><strong class="display">6</strong><div><span class="mono">ESTADOS DE ÁNIMO</span><p>Feliz, relajado, motivado, triste, romántico y cansado.</p></div></div>
+        <div class="bench-factor"><strong class="display">6</strong><div><span class="mono">ESCENARIOS DE CATÁLOGO</span><p>Amplios, cortos, sin audio y selecciones editoriales.</p></div></div>
+        <div class="bench-factor"><strong class="display">5</strong><div><span class="mono">SEMILLAS</span><p>1, 7, 29, 101 y 271. Mismo catálogo y perfil por escenario.</p></div></div>
+        <div class="seed-row"><span class="mono">SEMILLAS</span><span class="seed-chip mono">1</span><span class="seed-chip mono">7</span><span class="seed-chip mono">29</span><span class="seed-chip mono">101</span><span class="seed-chip mono">271</span></div>
+      </div>
+    </div>
+    <p class="bench-note">Las cinco semillas reutilizan catálogo y perfil: las 180 comparaciones describen el motor, no las preferencias de 180 oyentes.</p>
+  </div>
+  <footer class="foot">
+    <span class="foot-note">VibeTrack · Cómputo Bioinspirado 2026-2</span>
+    <span class="foot-page mono">11</span>
+  </footer>
+</section>
+
+<section class="slide theme-paper means" id="s12" data-theme="paper" data-section="Evidencia" data-nav="Medias" data-speaker="Josue Gadiel Rodriguez" data-time="01:15" aria-label="12 de 18: Medias">
+  <header class="meta">
+    <span class="brand">Vibe<span>Track</span></span>
+    <span class="meta-section">Evidencia · 02</span>
+    <span class="meta-num mono">12 / 18</span>
+  </header>
+  <div class="slide-inner">
+    <div class="section-head means-head">
+      <h2 class="display">Tres métodos,<br>una misma vara<span class="dot">.</span></h2>
+      <p class="section-note">La tabla completa. El genético no gana en todo; la lectura honesta importa más que el titular.</p>
+    </div>
+    <div class="means-layout">
+      <table class="means-table">
+        <caption class="sr-only">Medias del banco de pruebas para los métodos original, local y genético</caption>
+        <thead><tr><th scope="col">Indicador</th><th scope="col">Original</th><th scope="col">Local</th><th scope="col">Genético</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Aptitud</th><td>0,72883</td><td class="is-best">0,74991</td><td>0,74826</td></tr>
+          <tr><th scope="row">Artistas por tanda</th><td>3,056</td><td class="is-best">3,417</td><td class="is-best">3,417</td></tr>
+          <tr><th scope="row">Continuidad</th><td>0,58957</td><td class="is-best">0,65965</td><td>0,65392</td></tr>
+          <tr><th scope="row">Afinidad con el ánimo</th><td class="is-best">0,94317</td><td>0,94167</td><td>0,94105</td></tr>
+          <tr><th scope="row">Evaluaciones</th><td class="is-best">1</td><td>56,39</td><td>128</td></tr>
+        </tbody>
+      </table>
+      <div class="means-side">
+        <div class="delta"><strong class="display">+2,7 %</strong><span>aptitud del genético frente al original</span></div>
+        <div class="delta"><strong class="display">+10,9 %</strong><span>continuidad frente al original</span></div>
+        <div class="delta"><strong class="display">+11,8 %</strong><span>artistas por tanda frente al original</span></div>
+        <p class="means-note">La búsqueda local alcanza la mayor aptitud media con 56,39 evaluaciones. El genético usa 128 y queda cerca.</p>
+      </div>
+    </div>
+  </div>
+  <footer class="foot">
+    <span class="foot-note">VibeTrack · Cómputo Bioinspirado 2026-2</span>
+    <span class="foot-page mono">12</span>
+  </footer>
+</section>
+<section class="slide theme-ink comparisons" id="s13" data-theme="ink" data-section="Evidencia" data-nav="Comparaciones" data-speaker="Danna Sofia Garcia" data-time="01:00" aria-label="13 de 18: Comparaciones">
+  <header class="meta">
+    <span class="brand">Vibe<span>Track</span></span>
+    <span class="meta-section">Evidencia · 03</span>
+    <span class="meta-num mono">13 / 18</span>
+  </header>
+  <div class="slide-inner">
+    <div class="section-head comp-head">
+      <h2 class="display">Gana, empata,<br>pierde<span class="dot">.</span></h2>
+      <p class="section-note">El resultado cambia según el rival y el presupuesto. Esa es parte de la evidencia.</p>
+    </div>
+    <div class="comp-grid">
+      <div class="comp-hero">
+        <span class="mono">GENÉTICO VS ORIGINAL</span>
+        <div class="comp-big"><strong class="display">140</strong><span>victorias</span></div>
+        <div class="comp-bar comp-bar-lg" aria-hidden="true"><i class="win" style="--w:77.8%"></i><i class="tie" style="--w:22.2%"></i></div>
+        <div class="comp-legend"><span><i class="win"></i>140 gana</span><span><i class="tie"></i>40 empata</span><span><i class="loss"></i>0 pierde</span></div>
+        <p>Nunca perdió frente al original. La élite explica por qué la aptitud no cae por debajo de la inicial.</p>
+      </div>
+      <div class="comp-stack">
+        <div class="comp-row">
+          <div class="comp-row-head"><span class="mono">VS LOCAL · 128 EVALUACIONES</span><span class="mono">20 / 116 / 44</span></div>
+          <div class="comp-bar" aria-hidden="true"><i class="win" style="--w:11.1%"></i><i class="tie" style="--w:64.4%"></i><i class="loss" style="--w:24.4%"></i></div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-row-head"><span class="mono">VS LOCAL · MISMAS EVALUACIONES</span><span class="mono">16 / 103 / 61</span></div>
+          <div class="comp-bar" aria-hidden="true"><i class="win" style="--w:8.9%"></i><i class="tie" style="--w:57.2%"></i><i class="loss" style="--w:33.9%"></i></div>
+        </div>
+        <p class="comp-note">Al igualar el número exacto de evaluaciones del local, el balance se invierte: 16 victorias, 103 empates y 61 derrotas. El presupuesto importa.</p>
+      </div>
+    </div>
+  </div>
+  <footer class="foot">
+    <span class="foot-note">VibeTrack · Cómputo Bioinspirado 2026-2</span>
+    <span class="foot-page mono">13</span>
+  </footer>
+</section>
+
+<section class="slide theme-paper latency" id="s14" data-theme="paper" data-section="Evidencia" data-nav="Latencia y cobertura" data-speaker="Josue Gadiel Rodriguez" data-time="01:00" aria-label="14 de 18: Latencia y cobertura">
+  <header class="meta">
+    <span class="brand">Vibe<span>Track</span></span>
+    <span class="meta-section">Evidencia · 04</span>
+    <span class="meta-num mono">14 / 18</span>
+  </header>
+  <div class="slide-inner">
+    <div class="section-head latency-head">
+      <h2 class="display">Rápido en memoria.<br>Limitado por el catálogo<span class="dot">.</span></h2>
+      <p class="section-note">El cronómetro mide preparación y selección. La espera de proveedores queda fuera.</p>
+    </div>
+    <div class="latency-grid">
+      <div class="latency-panel">
+        <span class="mono">LATENCIA MEDIANA / MS</span>
+        <div class="lat-row"><span>Original</span><div class="lat-bar"><i style="--w:38.7%"></i></div><b class="mono">0,55</b></div>
+        <div class="lat-row"><span>Local</span><div class="lat-bar"><i style="--w:47.9%"></i></div><b class="mono">0,68</b></div>
+        <div class="lat-row"><span>Genético</span><div class="lat-bar is-accent"><i style="--w:100%"></i></div><b class="mono">1,42</b></div>
+        <p class="lat-note">El genético tarda más porque evalúa 128 tandas; aun así, el costo es de milisegundos, no de segundos.</p>
+      </div>
+      <div class="coverage-panel">
+        <div class="coverage-stat"><strong class="display">100 %</strong><span>cupos alcanzables cubiertos</span></div>
+        <div class="coverage-stat"><strong class="display">74,6 %</strong><span>cupos solicitados cubiertos</span></div>
+        <div class="coverage-callout">
+          <span class="mono">CASO FELIZ / ESCASEZ</span>
+          <p>Siete lugares, un solo artista, <b>4 de 7</b> cupos solicitados. Reordenar no crea canciones que no existen.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="foot">
+    <span class="foot-note">VibeTrack · Cómputo Bioinspirado 2026-2</span>
+    <span class="foot-page mono">14</span>
+  </footer>
+</section>
+
+<section class="slide theme-ink case" id="s15" data-theme="ink" data-section="Evidencia" data-nav="Caso «triste»" data-speaker="Danna Sofia Garcia" data-time="00:45" aria-label="15 de 18: Caso triste">
+  <header class="meta">
+    <span class="brand">Vibe<span>Track</span></span>
+    <span class="meta-section">Evidencia · 05</span>
+    <span class="meta-num mono">15 / 18</span>
+  </header>
+  <div class="slide-inner">
+    <div class="section-head case-head">
+      <h2 class="display">El caso «triste»<span class="dot">.</span></h2>
+      <p class="section-note">Una transición más continua puede alejarse del ánimo. El algoritmo negocia; no hace magia.</p>
+    </div>
+    <div class="case-grid">
+      <div class="case-metric is-up"><span class="mono">CONTINUIDAD</span><strong class="display">0,671 <i>→</i> 0,824</strong><span class="case-delta">+0,153</span><p>La secuencia se vuelve más suave entre canciones.</p></div>
+      <div class="case-metric is-down"><span class="mono">AFINIDAD</span><strong class="display">menor</strong><span class="case-delta">costo</span><p>La mejora de transición se paga con menos afinidad al ánimo.</p></div>
+      <div class="case-metric is-up"><span class="mono">SALTO DE ENERGÍA</span><strong class="display">0,169 <i>→</i> 0,120</strong><span class="case-delta">−0,049</span><p>Los cambios de energía se reducen.</p></div>
+      <div class="case-metric is-warn"><span class="mono">SALTO DE TEMPO</span><strong class="display">13,78 <i>→</i> 21,97</strong><span class="case-delta">+8,19 BPM</span><p>El tempo observado se vuelve más brusco.</p></div>
+    </div>
+    <div class="case-reading">
+      <span class="mono">LECTURA</span>
+      <p>La continuidad combina energía y tempo con un valor intermedio para datos ausentes. Su mejora agregada no basta para afirmar que todos los cambios de tempo sean más suaves.</p>
+    </div>
+  </div>
+  <footer class="foot">
+    <span class="foot-note">VibeTrack · Cómputo Bioinspirado 2026-2</span>
+    <span class="foot-page mono">15</span>
+  </footer>
+</section>
+
+<section class="slide theme-paper conclusions" id="s16" data-theme="paper" data-section="Cierre" data-nav="Conclusiones" data-speaker="Danna Sofia Garcia" data-time="01:45" aria-label="16 de 18: Conclusiones">
+  <header class="meta">
+    <span class="brand">Vibe<span>Track</span></span>
+    <span class="meta-section">Cierre · 01</span>
+    <span class="meta-num mono">16 / 18</span>
+  </header>
+  <div class="slide-inner">
+    <div class="section-head conclusions-head">
+      <h2 class="display">Lo que<br>aprendimos<span class="dot">.</span></h2>
+      <p class="section-note">El genético no reemplaza al local: lo contrasta y deja un método reproducible para seguir probando.</p>
+    </div>
+    <div class="conclusions-grid">
+      <ol class="conclusion-list">
+        <li><span class="display">01</span><div><strong>El orden importa.</strong><p>Evaluar la tanda completa mejora transiciones que la puntuación individual de una canción no describe.</p></div></li>
+        <li><span class="display">02</span><div><strong>No hay ganador absoluto.</strong><p>La búsqueda local logra mayor aptitud media con menos evaluaciones; el genético queda como alternativa implementada y reproducible.</p></div></li>
+        <li><span class="display">03</span><div><strong>El tempo merece lectura aparte.</strong><p>Frente al original, el salto de energía baja y el de tempo sube. La continuidad agregada puede ocultar esa tensión.</p></div></li>
+        <li><span class="display">04</span><div><strong>180 comparaciones no son 180 oyentes.</strong><p>El banco describe el motor. Una prueba de escucha a ciegas permitiría separar “conserva el ánimo” de “transiciones agradables”.</p></div></li>
+      </ol>
+      <aside class="future-card">
+        <span class="mono">SIGUIENTE PRUEBA</span>
+        <p class="display">Escucha a ciegas.</p>
+        <p>Secuencias en orden aleatorio. Preguntar por separado cuál conserva mejor el ánimo y cuál tiene transiciones más agradables.</p>
+        <div class="future-tags"><span class="mono">OTROS PESOS</span><span class="mono">OTROS CATÁLOGOS</span></div>
+      </aside>
+    </div>
+  </div>
+  <footer class="foot">
+    <span class="foot-note">VibeTrack · Cómputo Bioinspirado 2026-2</span>
+    <span class="foot-page mono">16</span>
+  </footer>
+</section>
+<section class="slide theme-ink repro" id="s17" data-theme="ink" data-section="Cierre" data-nav="Reproducibilidad" data-speaker="Danna Sofia Garcia" data-time="00:45" aria-label="17 de 18: Reproducibilidad">
+  <header class="meta">
+    <span class="brand">Vibe<span>Track</span></span>
+    <span class="meta-section">Cierre · 02</span>
+    <span class="meta-num mono">17 / 18</span>
+  </header>
+  <div class="slide-inner">
+    <div class="section-head repro-head">
+      <h2 class="display">Se puede<br>repetir<span class="dot">.</span></h2>
+      <p class="section-note">La semilla fija el azar; la evidencia permite localizar cada tanda. Una corrida no es una anécdota.</p>
+    </div>
+    <div class="repro-grid">
+      <div class="repro-code">
+        <div class="code-head"><span class="mono">TERMINAL</span><span class="mono">NODE 24.16.0 · WINDOWS X64</span></div>
+        <pre><code>npm ci
+npm run benchmark:batch -w backend</code></pre>
+        <p>Desde la raíz del repositorio. El resultado se publica en <span class="mono">docs/evidencias/benchmark-bioinspirado.json</span>.</p>
+        <div class="repro-links">
+          <a href="https://github.com/GaelFlores04/VibeTrack-Bioinspirado/tree/76fb3746832f88667105a374c71ccb5d8d749b7b" target="_blank" rel="noopener">Repositorio <svg class="icon"><use href="#i-external"/></svg></a>
+          <a href="https://github.com/GaelFlores04/VibeTrack-Bioinspirado/blob/76fb3746832f88667105a374c71ccb5d8d749b7b/docs/evidencias/benchmark-bioinspirado.json" target="_blank" rel="noopener">Evidencia <svg class="icon"><use href="#i-external"/></svg></a>
+        </div>
+      </div>
+      <ol class="repro-steps">
+        <li><span class="mono">01</span><div><strong>Mismo perfil</strong><p>Ánimo, preferencias y descartes.</p></div></li>
+        <li><span class="mono">02</span><div><strong>Mismo catálogo</strong><p>Las mismas canciones elegibles y su orden de entrada.</p></div></li>
+        <li><span class="mono">03</span><div><strong>Misma semilla</strong><p>El número de página alimenta Mulberry32.</p></div></li>
+        <li><span class="mono">04</span><div><strong>Misma variación</strong><p>La variación de puntuación de la sesión también se conserva.</p></div></li>
+      </ol>
+    </div>
+  </div>
+  <footer class="foot">
+    <span class="foot-note">VibeTrack · Cómputo Bioinspirado 2026-2</span>
+    <span class="foot-page mono">17</span>
+  </footer>
+</section>
+
+<section class="slide theme-ink end" id="s18" data-theme="ink" data-section="Cierre" data-nav="Gracias" data-speaker="Danna Sofia Garcia" data-time="00:15" aria-label="18 de 18: Gracias">
+  <div class="end-glow" aria-hidden="true"></div>
+  <header class="meta">
+    <span class="brand">Vibe<span>Track</span></span>
+    <span class="meta-section">Cierre · 03</span>
+    <span class="meta-num mono">18 / 18</span>
+  </header>
+  <div class="slide-inner end-inner">
+    <p class="end-word display">Gracias<span class="dot">.</span></p>
+    <p class="end-lede">El orden también es una forma de escuchar.</p>
+    <div class="end-actions">
+      <button class="end-qa" type="button" data-open="qa"><svg class="icon" aria-hidden="true"><use href="#i-question"/></svg> Abrir preguntas</button>
+      <span class="mono">Q&amp;A</span>
+    </div>
+    <div class="end-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="end-team">Gael Flores Cañedo · Israel Gómez Ahumada · Josue Gadiel Rodriguez Hernandez · Danna Sofia Garcia Daniels</p>
+  </div>
+  <footer class="foot">
+    <span class="foot-note">VibeTrack · Cómputo Bioinspirado 2026-2</span>
+    <span class="foot-page mono">18</span>
+  </footer>
+</section>
+
+</main>
+
+<div class="console" id="console" role="region" aria-label="Controles de la presentación">
+  <div class="console-left">
+    <span class="console-nav" id="console-nav">Portada</span>
+    <span class="console-meta"><span id="console-speaker">Gael Flores</span><span aria-hidden="true">·</span><span id="console-time" class="mono">00:30</span></span>
+  </div>
+  <div class="progress" id="progress" role="group" aria-label="Ir a una diapositiva"></div>
+  <div class="console-right">
+    <span class="console-count mono" id="console-count">01 / 18</span>
+    <div class="console-buttons">
+      <button class="ctl" id="btn-prev" type="button" aria-label="Diapositiva anterior" title="Anterior (←)"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <button class="ctl" id="btn-next" type="button" aria-label="Diapositiva siguiente" title="Siguiente (→)"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+      <button class="ctl" id="btn-overview" type="button" aria-label="Vista general" title="Vista general (O)"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></button>
+      <button class="ctl" id="btn-notes" type="button" aria-label="Notas del ponente" title="Notas (N)"><svg class="icon" aria-hidden="true"><use href="#i-notes"/></svg></button>
+      <button class="ctl" id="btn-qa" type="button" aria-label="Preguntas frecuentes" title="Preguntas (Q)"><svg class="icon" aria-hidden="true"><use href="#i-question"/></svg></button>
+      <button class="ctl ctl-timer" id="btn-timer" type="button" aria-label="Iniciar temporizador" title="Temporizador (T)"><svg class="icon" id="timer-icon" aria-hidden="true"><use href="#i-play"/></svg><span class="mono" id="timer-text">20:00</span></button>
+      <button class="ctl" id="btn-more" type="button" aria-label="Más opciones" aria-expanded="false" aria-haspopup="menu" title="Más opciones"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<div class="popover" id="more" role="menu" aria-label="Más opciones" hidden>
+  <button type="button" role="menuitem" data-action="overview"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Vista general <kbd>O</kbd></button>
+  <button type="button" role="menuitem" data-action="notes"><svg class="icon" aria-hidden="true"><use href="#i-notes"/></svg>Notas <kbd>N</kbd></button>
+  <button type="button" role="menuitem" data-action="qa"><svg class="icon" aria-hidden="true"><use href="#i-question"/></svg>Preguntas <kbd>Q</kbd></button>
+  <button type="button" role="menuitem" data-action="help"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Atajos <kbd>?</kbd></button>
+  <div class="popover-sep" role="separator"></div>
+  <button type="button" role="menuitem" data-action="print"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg>Imprimir / PDF</button>
+  <button type="button" role="menuitem" data-action="fullscreen"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>Pantalla completa</button>
+  <button type="button" role="menuitem" data-action="reset-timer"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Reiniciar temporizador</button>
+</div>
+
+<dialog class="sheet" id="overview" aria-labelledby="overview-title">
+  <div class="sheet-head">
+    <div><span class="mono">MAPA DE LA PRESENTACIÓN</span><h2 class="display" id="overview-title">Vista general</h2></div>
+    <button class="sheet-close" type="button" data-close="overview" aria-label="Cerrar vista general"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="overview-grid" id="overview-grid"></div>
+  <p class="sheet-foot mono">Haz clic en una diapositiva para saltar · Esc para cerrar</p>
+</dialog>
+
+<dialog class="sheet" id="notes" aria-labelledby="notes-title">
+  <div class="sheet-head">
+    <div><span class="mono">GUION DEL PONENTE</span><h2 class="display" id="notes-title">Notas</h2></div>
+    <button class="sheet-close" type="button" data-close="notes" aria-label="Cerrar notas"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="notes-meta"><span class="mono" id="notes-slide">01 / 18</span><span id="notes-speaker">Gael Flores</span><span class="mono" id="notes-time">00:30</span></div>
+  <div class="notes-body" id="notes-body"></div>
+  <div class="notes-nav">
+    <button class="btn-ghost" type="button" id="notes-prev"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg>Anterior</button>
+    <button class="btn-ghost" type="button" id="notes-next">Siguiente<svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="qa" aria-labelledby="qa-title">
+  <div class="sheet-head">
+    <div><span class="mono">RONDA DE PREGUNTAS</span><h2 class="display" id="qa-title">Preguntas probables</h2></div>
+    <button class="sheet-close" type="button" data-close="qa" aria-label="Cerrar preguntas"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="qa-list" id="qa-list"></div>
+</dialog>
+
+<dialog class="sheet" id="help" aria-labelledby="help-title">
+  <div class="sheet-head">
+    <div><span class="mono">CONTROLES</span><h2 class="display" id="help-title">Atajos</h2></div>
+    <button class="sheet-close" type="button" data-close="help" aria-label="Cerrar ayuda"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <ul class="shortcut-list">
+    <li><span><kbd>←</kbd><kbd>→</kbd></span><b>Navegar</b></li>
+    <li><span><kbd>Inicio</kbd><kbd>Fin</kbd></span><b>Primera / última</b></li>
+    <li><span><kbd>O</kbd></span><b>Vista general</b></li>
+    <li><span><kbd>N</kbd></span><b>Notas del ponente</b></li>
+    <li><span><kbd>Q</kbd></span><b>Preguntas probables</b></li>
+    <li><span><kbd>T</kbd></span><b>Iniciar / pausar temporizador</b></li>
+    <li><span><kbd>F</kbd></span><b>Pantalla completa</b></li>
+    <li><span><kbd>?</kbd></span><b>Esta ayuda</b></li>
+    <li><span><kbd>Esc</kbd></span><b>Cerrar panel</b></li>
+  </ul>
+  <p class="sheet-foot mono">También puedes deslizar en pantallas táctiles.</p>
+</dialog>
+
+<div class="sr-only" id="sr-status" aria-live="polite"></div>
+</body>
+</html>

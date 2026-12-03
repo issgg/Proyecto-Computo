@@ -1,0 +1,32 @@
+/* Performance-conscious choreography: transform and opacity, finite entrances. */
+@media screen and (prefers-reduced-motion:no-preference){
+  @keyframes stage-title{from{opacity:0;transform:translate3d(calc(55px * var(--dir,1)),35px,0) rotate(-2deg);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+  @keyframes stage-panel{from{opacity:0;transform:perspective(1100px) translateY(55px) rotateX(9deg) scale(.92)}to{opacity:1;transform:none}}
+  @keyframes stage-row{from{opacity:0;transform:translate3d(calc(35px * var(--dir,1)),18px,0)}to{opacity:1;transform:none}}
+  @keyframes stage-gene{0%{opacity:0;transform:translateY(35px) rotate(-7deg) scale(.8)}75%{opacity:1;transform:translateY(-5px) rotate(1deg) scale(1.03)}100%{opacity:1;transform:none}}
+  @keyframes stage-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes stage-line{from{opacity:0;transform:scaleX(.45)}to{opacity:1;transform:scaleX(1)}}
+  @keyframes stage-light{0%{opacity:0;transform:translateX(-110%) skewX(-25deg)}25%{opacity:.65}100%{opacity:0;transform:translateX(130%) skewX(-25deg)}}
+  @keyframes stage-wave{0%,100%{transform:scaleY(.45);opacity:.65}50%{transform:scaleY(1);opacity:1}}
+  .slide.is-active .cover-title,.slide.is-active .section-head h2,.slide.is-active .end-word{animation:stage-title .95s cubic-bezier(.16,1,.3,1) .08s both}
+  .slide.is-active .cover-panel,.slide.is-active .genome,.slide.is-active .continuity-card,.slide.is-active .engine-side,.slide.is-active .bench-visual,.slide.is-active .comp-hero,.slide.is-active .latency-panel,.slide.is-active .future-card,.slide.is-active .repro-code{animation:stage-panel 1s cubic-bezier(.16,1,.3,1) .2s both}
+  .slide.is-active .section-note,.slide.is-active .cover-lede,.slide.is-active .end-lede,.slide.is-active .equation,.slide.is-active .fitness-formula{animation:stage-row .85s cubic-bezier(.16,1,.3,1) .24s both}
+  .slide.is-active .setlist-rows>li,.slide.is-active .side-row,.slide.is-active .need-list li,.slide.is-active .ga-op,.slide.is-active .arch-step,.slide.is-active .weight-list li,.slide.is-active .spec-list li,.slide.is-active .cycle-list li,.slide.is-active .bench-factor,.slide.is-active .means-table tbody tr,.slide.is-active .comp-row,.slide.is-active .lat-row,.slide.is-active .coverage-stat,.slide.is-active .case-metric,.slide.is-active .conclusion-list li,.slide.is-active .repro-steps li,.slide.is-active .ref-list li,.slide.is-active .track-list li{animation:stage-row .75s cubic-bezier(.16,1,.3,1) var(--motion-delay,.25s) both}
+  .slide.is-active .order-slot,.slide.is-active .gene,.slide.is-active .tanda-tile,.slide.is-active .formula-term,.slide.is-active .bench-matrix i{animation:stage-gene .75s cubic-bezier(.2,.8,.2,1) var(--motion-delay,.25s) both}
+  .slide.is-active .track-bar i,.slide.is-active .weight-bar i,.slide.is-active .eval-line i,.slide.is-active .comp-bar i,.slide.is-active .lat-bar i{animation:stage-bar 1.2s cubic-bezier(.16,1,.3,1) .55s both;transform-origin:left}
+  .slide.is-active .meta,.slide.is-active .foot{animation:stage-line .8s cubic-bezier(.16,1,.3,1) both;transform-origin:left}
+  .slide.is-active .cover-panel::before{animation:stage-line 1.2s ease .4s both}
+  .slide.is-active .cover-panel::after{animation:stage-wave 1.4s ease-in-out .6s 4}
+  .slide.is-active .cover-team,.slide.is-active .cover-footline,.slide.is-active .intro-stats,.slide.is-active .end-team{animation:stage-row .9s cubic-bezier(.16,1,.3,1) .45s both}
+  .slide.is-active .arch-arrow{animation:stage-bar .7s ease .7s both}
+  dialog.sheet[open]{animation:stage-panel .45s cubic-bezier(.16,1,.3,1) both}
+  dialog.sheet[open]::backdrop{animation:vt-fade .3s ease both}
+  @media(hover:hover) and (pointer:fine){
+    .btn-ghost,.end-qa,.setlist-row,.overview-card{transition:translate .25s ease,box-shadow .25s ease,background .25s ease}
+    .btn-ghost:hover,.end-qa:hover,.overview-card:hover{translate:0 -4px;box-shadow:0 10px 28px #8b4aff30}
+    .setlist-row:hover{translate:6px 0}
+    .gene,.case-metric{transition:translate .25s ease,border-color .25s ease}
+    .gene:hover,.case-metric:hover{translate:0 -4px}
+  }
+}
+@media print{.slide *{animation:none!important;transform:none!important;clip-path:none!important}}
