@@ -136,13 +136,13 @@
   </header>
   <div class="slide-inner">
     <div class="section-head intro-head">
-      <h2 class="display">El ánimo no es<br>un filtro<span class="dot">.</span></h2>
-      <p class="section-note">Una canción puede encajar por género y romper la transición. Lo que importa es la secuencia completa.</p>
+      <h2 class="display">Una buena lista<br>también conecta<span class="dot">.</span></h2>
+      <p class="section-note">Dos canciones pueden encajar con el mismo ánimo y aun así sentirse bruscas al sonar una después de otra.</p>
     </div>
     <div class="intro-grid">
       <div class="intro-main">
-        <p class="lede">Los catálogos crecen; las playlists por género y popularidad no explican cómo se siente una tanda de principio a fin.</p>
-        <p>VibeTrack recibe un estado de ánimo, un catálogo y una canción inicial. Devuelve siete canciones ordenadas para sostener ese ánimo, respetando descartes, historial y preferencias.</p>
+        <p class="lede">Elegir canciones adecuadas es solo una parte: también importa cómo se sienten juntas de principio a fin.</p>
+        <p>Vibe Track recomienda hasta siete canciones según el ánimo y las preferencias. El sistema elige cuáles incluir y en qué orden, respetando descartes e historial.</p>
         <div class="intro-stats">
           <div><strong class="display">06</strong><span>estados de ánimo</span></div>
           <div><strong class="display">07</strong><span>lugares por tanda</span></div>
@@ -209,11 +209,11 @@
   </header>
   <div class="slide-inner">
     <div class="section-head ga-head">
-      <h2 class="display">Buscar el orden,<br>no solo las canciones<span class="dot">.</span></h2>
-      <p class="section-note">Un individuo es una tanda completa. El cromosoma es la secuencia de siete lugares.</p>
+      <h2 class="display">Cada lista es<br>una solución<span class="dot">.</span></h2>
+      <p class="section-note">El algoritmo prueba listas completas: cada canción ocupa una posición y cambiar el orden cambia el resultado.</p>
     </div>
     <div class="genome">
-      <div class="genome-head"><span class="mono">INDIVIDUO / 7 GENES</span><span class="mono">FITNESS → 0,748</span></div>
+      <div class="genome-head"><span class="mono">UNA POSIBLE LISTA / 7 CANCIONES</span><span class="mono">CALIFICACIÓN → 0,748</span></div>
       <div class="gene-row">
         <div class="gene" style="--c:#f4a259"><span class="mono">01</span><span class="gene-title">Sol de enero</span><span class="gene-artist">Lumen</span></div>
         <div class="gene" style="--c:#c9a26a"><span class="mono">02</span><span class="gene-title">Costa</span><span class="gene-artist">Mara Vela</span></div>
@@ -225,14 +225,14 @@
       </div>
     </div>
     <div class="ga-ops">
-      <div class="ga-op"><span class="mono">01</span><strong>Población</strong><p>Hasta 16 tandas; una es la original y el resto son mutaciones.</p></div>
-      <div class="ga-op"><span class="mono">02</span><strong>Torneo 3</strong><p>Tres candidatos con reemplazo; gana el de mayor aptitud.</p></div>
-      <div class="ga-op"><span class="mono">03</span><strong>Cruce</strong><p>Segmento del padre A y orden circular del padre B, sin duplicar.</p></div>
-      <div class="ga-op"><span class="mono">04</span><strong>Mutación 0,70</strong><p>Intercambia posiciones o sustituye una pista; luego repara.</p></div>
+      <div class="ga-op"><span class="mono">01</span><strong>Probar opciones</strong><p>Empieza con la lista original y crea hasta quince variantes.</p></div>
+      <div class="ga-op"><span class="mono">02</span><strong>Elegir buenas listas</strong><p>Compara tres opciones y usa la mejor para crear otra.</p></div>
+      <div class="ga-op"><span class="mono">03</span><strong>Combinar</strong><p>Une partes de dos listas y evita repetir canciones.</p></div>
+      <div class="ga-op"><span class="mono">04</span><strong>Probar cambios</strong><p>Intercambia o sustituye canciones y comprueba la nueva lista.</p></div>
     </div>
     <div class="ga-foot">
-      <span class="mono">ÉLITE 1</span><span class="mono">128 EVALUACIONES</span>
-      <p>Inspirado en T-GEN (Antony &amp; Jayarajan, 2015), con torneo y élite en lugar de búsqueda tabú.</p>
+      <span class="mono">CONSERVA LA MEJOR</span><span class="mono">HASTA 128 PRUEBAS</span>
+      <p>La idea se inspira en T-GEN; aquí usamos selección de tres opciones y conservamos la mejor lista.</p>
     </div>
   </div>
   <footer class="foot">
@@ -292,20 +292,20 @@
   <div class="slide-inner">
     <div class="section-head arch-head">
       <h2 class="display">Un motor pequeño,<br>una tubería clara<span class="dot">.</span></h2>
-      <p class="section-note">La interfaz elige; la API filtra; los proveedores describen; el optimizador ordena en memoria.</p>
+      <p class="section-note">Así viaja una solicitud desde la elección del ánimo hasta la lista ordenada que recibe la persona.</p>
     </div>
     <div class="arch-flow">
-      <div class="arch-step"><span class="mono">01</span><strong>React</strong><p>Ánimo, perfil y canción inicial.</p></div>
+      <div class="arch-step"><span class="mono">01</span><strong>La página web</strong><p>En React, la persona elige ánimo y preferencias.</p></div>
       <span class="arch-arrow" aria-hidden="true"></span>
-      <div class="arch-step"><span class="mono">02</span><strong>NestJS</strong><p>API, cuentas, historial y cupos.</p></div>
+      <div class="arch-step"><span class="mono">02</span><strong>El servidor</strong><p>NestJS revisa perfil, historial y reglas.</p></div>
       <span class="arch-arrow" aria-hidden="true"></span>
-      <div class="arch-step"><span class="mono">03</span><strong>Proveedores</strong><p>ListenBrainz, MusicBrainz, ReccoBeats y Deezer.</p></div>
+      <div class="arch-step"><span class="mono">03</span><strong>Datos musicales</strong><p>Los servicios ayudan a identificar canciones y obtener sus características.</p></div>
       <span class="arch-arrow" aria-hidden="true"></span>
-      <div class="arch-step is-accent"><span class="mono">04</span><strong>Motor TypeScript</strong><p>Filtra, repara y evalúa hasta 128 soluciones.</p></div>
+      <div class="arch-step is-accent"><span class="mono">04</span><strong>El algoritmo</strong><p>TypeScript filtra opciones, prueba listas y devuelve la mejor.</p></div>
     </div>
     <div class="arch-bottom">
-      <div><span class="mono">PERSISTENCIA</span><p>MongoDB guarda cuenta, historial y valoraciones; esas señales alimentan la siguiente recomendación.</p></div>
-      <div><span class="mono">LÍMITE MEDIDO</span><p>El optimizador no llama a proveedores. La latencia publicada mide preparación y selección en memoria.</p></div>
+      <div><span class="mono">PARA PERSONALIZAR</span><p>MongoDB guarda la cuenta, el historial y las valoraciones para orientar futuras recomendaciones.</p></div>
+      <div><span class="mono">DÓNDE TRABAJA</span><p>El algoritmo organiza en memoria las canciones que ya pasaron los filtros; no consulta servicios externos durante la búsqueda.</p></div>
     </div>
   </div>
   <footer class="foot">
@@ -322,8 +322,8 @@
   </header>
   <div class="slide-inner">
     <div class="section-head fitness-head">
-      <h2 class="display">La aptitud es una<br>negociación<span class="dot">.</span></h2>
-      <p class="section-note">Seis señales, seis pesos. Ninguna decide sola; juntas describen una tanda aceptable.</p>
+      <h2 class="display">¿Cómo decide<br>si una lista funciona?<span class="dot">.</span></h2>
+      <p class="section-note">Da una calificación combinando seis aspectos. Los porcentajes muestran cuánto cuenta cada uno.</p>
     </div>
     <div class="fitness-formula" aria-label="Fórmula de aptitud: F igual a 0,30 M más 0,18 G más 0,20 V más 0,16 C más 0,12 Q más 0,04 R">
       <span class="formula-f">F</span><span class="formula-eq">=</span>
@@ -365,8 +365,8 @@
   </header>
   <div class="slide-inner">
     <div class="section-head engine-head">
-      <h2 class="display">El motor en<br>números<span class="dot">.</span></h2>
-      <p class="section-note">Parámetros fijos, presupuesto acotado. El algoritmo no busca “hasta que se vea bien”: busca 128 evaluaciones.</p>
+      <h2 class="display">¿Cuántas opciones<br>prueba?<span class="dot">.</span></h2>
+      <p class="section-note">Tiene límites para terminar a tiempo: compara hasta 128 listas y conserva la mejor encontrada.</p>
     </div>
     <div class="engine-grid">
       <ul class="spec-list">
@@ -405,7 +405,7 @@
   </header>
   <div class="slide-inner">
     <div class="section-head cycle-head">
-      <h2 class="display">Un ciclo, cinco<br>decisiones<span class="dot">.</span></h2>
+      <h2 class="display">Cómo se crea<br>una nueva lista<span class="dot">.</span></h2>
       <p class="section-note">Cada vuelta produce una tanda nueva; la élite impide que la aptitud retroceda.</p>
     </div>
     <ol class="cycle-list">
@@ -434,8 +434,8 @@
   </header>
   <div class="slide-inner">
     <div class="section-head bench-head">
-      <h2 class="display">180 comparaciones<br>emparejadas<span class="dot">.</span></h2>
-      <p class="section-note">Los tres métodos reciben las mismas candidatas, en el mismo orden y sin variación aleatoria en la puntuación inicial.</p>
+      <h2 class="display">180 pruebas<br>en condiciones iguales<span class="dot">.</span></h2>
+      <p class="section-note">Cada método recibió las mismas canciones, en el mismo orden y con las mismas calificaciones iniciales.</p>
     </div>
     <div class="bench-grid">
       <div class="bench-visual">
@@ -509,7 +509,7 @@
   </header>
   <div class="slide-inner">
     <div class="section-head comp-head">
-      <h2 class="display">Gana, empata,<br>pierde<span class="dot">.</span></h2>
+      <h2 class="display">¿Cuántas veces<br>mejoró el resultado?<span class="dot">.</span></h2>
       <p class="section-note">El resultado cambia según el rival y el presupuesto. Esa es parte de la evidencia.</p>
     </div>
     <div class="comp-grid">
@@ -547,7 +547,7 @@
   </header>
   <div class="slide-inner">
     <div class="section-head latency-head">
-      <h2 class="display">Rápido en memoria.<br>Limitado por el catálogo<span class="dot">.</span></h2>
+      <h2 class="display">El tiempo y las<br>canciones disponibles<span class="dot">.</span></h2>
       <p class="section-note">El cronómetro mide preparación y selección. La espera de proveedores queda fuera.</p>
     </div>
     <div class="latency-grid">
@@ -610,7 +610,7 @@
   </header>
   <div class="slide-inner">
     <div class="section-head conclusions-head">
-      <h2 class="display">Lo que<br>aprendimos<span class="dot">.</span></h2>
+      <h2 class="display">Qué aprendimos<br>y qué sigue<span class="dot">.</span></h2>
       <p class="section-note">El genético no reemplaza al local: lo contrasta y deja un método reproducible para seguir probando.</p>
     </div>
     <div class="conclusions-grid">
@@ -641,7 +641,7 @@
   </header>
   <div class="slide-inner">
     <div class="section-head repro-head">
-      <h2 class="display">Se puede<br>repetir<span class="dot">.</span></h2>
+      <h2 class="display">Cómo repetir<br>las pruebas<span class="dot">.</span></h2>
       <p class="section-note">La semilla fija el azar; la evidencia permite localizar cada tanda. Una corrida no es una anécdota.</p>
     </div>
     <div class="repro-grid">
