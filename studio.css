@@ -56,6 +56,9 @@ body::before,body::after,.slide::before,.slide::after,.cover-glow,.end-glow,.the
 @media(max-width:700px){.cover-panel{display:block}.cover-title{font-size:clamp(3rem,13vw,5rem)}.cover-panel{padding:18px!important;box-shadow:6px 6px 0 #344526!important}.section-note{font-size:.9rem}.cover-inner{padding-bottom:14px}.cover-team{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
 @media print{.deck{height:auto}.slide-inner{overflow:visible}.slide{height:768px}.cover-panel{box-shadow:none!important}}
+.setlist-index .setlist-row{grid-template-columns:44px minmax(0,1fr) 40px;gap:1rem}
+.setlist-index .setlist-title{font-size:clamp(1rem,1.55vw,1.35rem)}
+.setlist-index .setlist-time{color:var(--muted)}
 
 /* APA: alphabetical entries with hanging indentation, without numbering. */
 .apa-references li{display:block;padding:1rem 0}
